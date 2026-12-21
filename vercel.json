@@ -3,7 +3,7 @@
   "outputDirectory": "apps/web/dist",
   "functions": {
     "api/index.ts": {
-      "includeFiles": "db/{schema.sql,demo.sql,seed/*.json}",
+      "includeFiles": "{db/schema.sql,db/demo.sql,db/seed/*.json,node_modules/@electric-sql/pglite/dist/*.{data,wasm}}",
       "maxDuration": 30
     }
   },
