@@ -1,0 +1,14 @@
+[
+  {"nombre": "Dueño Ejemplo", "email": "dueno@ejemplo.test", "rol": "dueno", "sucursal_id": null},
+  {"nombre": "Admin Ejemplo", "email": "admin@ejemplo.test", "rol": "admin", "sucursal_id": null},
+  {"nombre": "Cajero General", "email": "cajero@ejemplo.test", "rol": "cajero", "sucursal_id": 1},
+  {"nombre": "Encargada Local Plaza", "email": "encargada@ejemplo.test", "rol": "encargada", "sucursal_id": 2},
+  {"nombre": "Vendedora Local Plaza", "email": "vendedora@ejemplo.test", "rol": "vendedora", "sucursal_id": 2},
+  {"nombre": "Vendedora Local Avenida", "email": "vendedora.avenida@ejemplo.test", "rol": "vendedora", "sucursal_id": 3},
+  {"nombre": "Vendedora Local Barrio", "email": "vendedora.barrio@ejemplo.test", "rol": "vendedora", "sucursal_id": 4},
+  {"nombre": "Vendedora Casa Central – Mostrador", "email": "vendedora.central@ejemplo.test", "rol": "vendedora", "sucursal_id": 5},
+  {"nombre": "Camionero", "email": "camionero@ejemplo.test", "rol": "camionero", "sucursal_id": 1},
+  {"nombre": "Repartidor", "email": "repartidor@ejemplo.test", "rol": "repartidor", "sucursal_id": 1},
+  {"nombre": "Vendedor Mayorista", "email": "mayorista@ejemplo.test", "rol": "vendedora", "sucursal_id": 1, "puede_vender_mayorista": true, "paneles_venta": "ambos"},
+  {"nombre": "Tablero TV", "email": "tv@ejemplo.test", "rol": "tv", "sucursal_id": null}
+]

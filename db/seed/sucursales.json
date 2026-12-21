@@ -1,0 +1,7 @@
+[
+  { "id": 1, "nombre": "Casa Central", "es_central": true, "activa": true, "tipo": "deposito" },
+  { "id": 2, "nombre": "Local Plaza", "es_central": false, "activa": true, "tipo": "local" },
+  { "id": 3, "nombre": "Local Avenida", "es_central": false, "activa": true, "tipo": "local" },
+  { "id": 4, "nombre": "Local Barrio", "es_central": false, "activa": true, "tipo": "local" },
+  { "id": 5, "nombre": "Casa Central – Mostrador", "es_central": false, "activa": true, "tipo": "local" }
+]

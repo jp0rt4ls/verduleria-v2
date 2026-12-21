@@ -1,0 +1,32 @@
+{
+  "name": "verduleria-v2",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/web",
+    "db:schema": "tsx db/scripts/schema.ts",
+    "db:seed": "tsx db/scripts/seed.ts",
+    "demo:generar": "tsx db/scripts/generar-demo.ts",
+    "db:backup": "tsx db/scripts/backup.ts",
+    "db:restore": "tsx db/scripts/restore.ts",
+    "test": "npm run test -w apps/api"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.5.0",
+    "@types/pg": "^8.11.6",
+    "concurrently": "^8.2.2",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "pg": "^8.12.0"
+  }
+}

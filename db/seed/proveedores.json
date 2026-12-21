@@ -1,0 +1,7 @@
+[
+  { "nombre": "Puesto 12 — Norte",  "mercado": "norte", "activo": true },
+  { "nombre": "Puesto 40 — Norte",  "mercado": "norte", "activo": true },
+  { "nombre": "Nave 3 — Sur",     "mercado": "sur", "activo": true },
+  { "nombre": "Nave 7 — Sur",     "mercado": "sur", "activo": true },
+  { "nombre": "Pabellón B — Central", "mercado": "central", "activo": true }
+]

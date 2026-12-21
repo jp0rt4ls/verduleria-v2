@@ -1,0 +1,2134 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--body);
+}
+
+.contenido {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  width: 100%;
+}
+
+/* Layouts (SueloOscuro / SueloClaro) ---------------------------------- */
+
+.pantalla-oscura,
+.pantalla-clara {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.pantalla-oscura {
+  background-image: url('/fondos/fondo-oscuro-dashboard.png');
+}
+
+.pantalla-clara {
+  background-image: url('/fondos/fondo-claro-mostrador.png');
+}
+
+@media (max-width: 640px) {
+  .pantalla-clara {
+    background-image: url('/fondos/fondo-celular-claro.png');
+  }
+}
+
+/* Barra superior -------------------------------------------------------- */
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--linea);
+}
+
+.suelo-oscuro .barra-superior {
+  background: rgba(10, 24, 5, 0.55);
+  border-bottom: 1px solid var(--dlinea);
+}
+
+.barra-superior__logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.barra-superior__titulo {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.barra-superior__usuario {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.suelo-oscuro .barra-superior__titulo,
+.suelo-oscuro .barra-superior__usuario {
+  color: var(--dtinta);
+}
+
+/* Tarjeta placeholder ----------------------------------------------------- */
+
+.tarjeta-placeholder {
+  background: var(--panel);
+  border-left: 6px solid;
+  border-radius: var(--radio);
+  padding: 24px;
+  font-family: var(--body);
+  font-size: 1.1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.suelo-oscuro .tarjeta-placeholder {
+  background: var(--dpanel);
+  color: var(--dtinta);
+}
+
+/* Pantalla de login -------------------------------------------------------- */
+
+.pantalla-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image: url('/fondos/fondo-login-sin-logo.png');
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 640px) {
+  .pantalla-login {
+    background-image: url('/fondos/fondo-login-celular-sin-logo.png');
+  }
+}
+
+.pantalla-login__logo-wrap {
+  flex: 0 0 33%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.pantalla-login__logo {
+  max-width: 520px;
+  width: 80%;
+  object-fit: contain;
+}
+
+.pantalla-login__form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.pantalla-login__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--dtinta);
+  font-weight: 700;
+}
+
+.pantalla-login__form input {
+  height: 48px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--dlinea);
+  padding: 0 14px;
+  font-size: 1rem;
+  background: var(--dpanel);
+  color: var(--dtinta);
+  font-family: var(--body);
+}
+
+.pantalla-login__form input:focus {
+  outline: none;
+  border-color: var(--verde-hoja);
+  box-shadow: 0 0 0 4px rgba(76, 168, 15, 0.25);
+}
+
+.pantalla-login__error {
+  color: var(--rojo-luz);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Demo pública: aviso en la barra superior. */
+.barra-superior__demo {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #f4a340;
+  color: #f4a340;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .barra-superior__demo {
+    display: none;
+  }
+}
+
+/* Demo pública: elegir con qué usuario de ejemplo entrar. */
+.pantalla-login__demo {
+  max-width: 720px;
+  justify-content: flex-start;
+}
+
+.pantalla-login__demo-aviso {
+  margin: 0;
+  color: var(--dtinta);
+  line-height: 1.45;
+}
+
+.pantalla-login__demo-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.pantalla-login__demo-usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  height: auto;
+  min-height: 64px;
+  padding: 10px 14px;
+  text-align: left;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--dlinea);
+  background: var(--dpanel);
+  color: var(--dtinta);
+  cursor: pointer;
+}
+
+.pantalla-login__demo-usuario:hover:not(:disabled) {
+  border-color: var(--verde-hoja);
+}
+
+.pantalla-login__demo-usuario span {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Tablero — menú de secciones (S1) ---------------------------------------- */
+
+/* F5 · Punto 1: el tablero (y /caja) usan el ancho real de la pantalla,
+   con un tope de 1720 px y 24 px de margen a cada lado — en vez del bloque
+   angosto de 1320 px que dejaba mucho vacío en monitores de 1920 px. */
+.contenido--ancho {
+  max-width: 1720px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* F5 · Punto 2: 18 secciones no entran en una fila sin scroll horizontal —
+   se agrupan en 5 menús desplegables (`<details>`, sin librería nueva).
+   "Inicio" queda suelto como primer ítem; en celular todo se esconde
+   atrás de un botón ☰ con la misma agrupación. */
+.tablero-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 20px;
+  flex-wrap: wrap;
+}
+
+.tablero-menu__item {
+  display: inline-block;
+  padding: 10px 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--dtinta2);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  border-radius: var(--radio-btn);
+}
+
+.tablero-menu__item--activo {
+  color: var(--dtinta);
+  border-bottom-color: var(--verde-hoja);
+}
+
+.tablero-menu__hamburguesa {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  border: 2px solid var(--dlinea);
+  color: var(--dtinta);
+  border-radius: var(--radio-btn);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.tablero-menu__grupos {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tablero-menu__grupo {
+  position: relative;
+}
+
+.tablero-menu__grupo > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--dtinta2);
+  border-radius: var(--radio-btn);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tablero-menu__grupo > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tablero-menu__grupo > summary::after {
+  content: ' ▾';
+  font-size: 0.7em;
+}
+
+.tablero-menu__grupo[open] > summary,
+.tablero-menu__grupo-titulo--activo {
+  color: var(--dtinta);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tablero-menu__grupo-items {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  min-width: 220px;
+  margin-top: 4px;
+  background: var(--dpanel);
+  border: 1px solid var(--dlinea);
+  border-radius: var(--radio);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tablero-menu__grupo-items .tablero-menu__item {
+  border-bottom: none;
+  border-radius: var(--radio-btn);
+}
+
+.tablero-menu__grupo-items .tablero-menu__item--activo {
+  color: var(--verde-hoja);
+  background: rgba(76, 168, 15, 0.12);
+}
+
+@media (max-width: 900px) {
+  .tablero-menu__hamburguesa {
+    display: inline-block;
+  }
+
+  .tablero-menu__grupos {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--dbg);
+    border-bottom: 1px solid var(--dlinea);
+    padding: 8px 20px 16px;
+    z-index: 40;
+  }
+
+  .tablero-menu__grupos--abierto {
+    display: flex;
+  }
+
+  .tablero-menu__grupo-items {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    margin-top: 0;
+    margin-left: 12px;
+    padding: 0 0 4px;
+  }
+}
+
+.seccion__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.select-oscuro,
+.input-oscuro {
+  height: 44px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--dlinea);
+  padding: 0 12px;
+  font-size: 1rem;
+  background: var(--dbg);
+  color: var(--dtinta);
+  font-family: var(--body);
+}
+
+.filtros-tablero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.filtros-tablero .input-oscuro {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.filtros-tablero__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dtinta);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--dtinta);
+}
+
+.seccion__cabecera h1 {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--dtinta);
+}
+
+/* Tabla de datos (números tabulares) --------------------------------------- */
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.tabla-numeros {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background: var(--dpanel);
+  border-radius: var(--radio);
+  overflow: hidden;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  color: var(--dtinta);
+}
+
+.tabla-numeros th,
+.tabla-numeros td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--dlinea);
+  font-size: 0.95rem;
+}
+
+.tabla-numeros th {
+  font-weight: 700;
+  color: var(--dtinta2);
+}
+
+.tabla-numeros tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-numeros .fila-inactiva {
+  opacity: 0.55;
+}
+
+/* Variante compacta (F1): tablas con muchas columnas (Productos) que tienen
+   que entrar sin scroll horizontal en el ancho del tablero — table-layout
+   fixed (con <colgroup>) en vez de dejar que el contenido decida el ancho. */
+.tabla-numeros--compacta {
+  table-layout: fixed;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+.tabla-numeros--compacta th,
+.tabla-numeros--compacta td {
+  padding: 8px 8px;
+  overflow-wrap: break-word;
+}
+
+.tabla-numeros--compacta .tabla__acciones .btn {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.tabla__acciones {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* F2 · Punto 1: lápiz de edición en línea, al lado del tilde de "Activo" en
+   Productos — un botón chico, sin el padding de un `.btn` normal, para que
+   entre en una columna angosta de la tabla compacta. */
+.btn-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  color: var(--dtinta);
+  border: 2px solid var(--dlinea);
+  border-radius: var(--radio-btn);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-icono:hover {
+  border-color: var(--verde-hoja);
+  color: var(--verde-hoja);
+}
+
+/* Panel/modal de edición (ABM) ---------------------------------------------- */
+
+.modal__fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 5, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal__panel {
+  background: var(--dpanel);
+  color: var(--dtinta);
+  border-radius: var(--radio);
+  border: 1px solid var(--dlinea);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Modales anchos (F1): Nuevo/Editar/Historial de Productos, para que quepan
+   los campos en dos columnas sin bajar tanto. Mínimo 720px en escritorio;
+   en celular sigue ocupando el ancho disponible (media query no aplica). */
+.modal__panel--ancho {
+  max-width: 760px;
+}
+
+@media (min-width: 820px) {
+  .modal__panel--ancho {
+    width: 760px;
+  }
+}
+
+.modal__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal__cabecera h2 {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.modal__cerrar {
+  background: none;
+  border: none;
+  color: var(--dtinta2);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-family: var(--body);
+}
+
+.form-panel input,
+.form-panel select {
+  height: 44px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--dlinea);
+  padding: 0 12px;
+  font-size: 1rem;
+  background: var(--dbg);
+  color: var(--dtinta);
+  font-family: var(--body);
+}
+
+.form-panel__checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Formulario en dos columnas (F1), para los modales anchos. */
+.form-panel--dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+
+.form-panel--dos-columnas .form-panel__ancho,
+.form-panel--dos-columnas .form-panel__checkbox,
+.form-panel--dos-columnas .texto-error,
+.form-panel--dos-columnas .form-panel__acciones {
+  grid-column: 1 / -1;
+}
+
+.form-panel__checkbox input {
+  height: auto;
+  width: auto;
+}
+
+.form-panel__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.texto-error {
+  color: var(--rojo-luz);
+  font-weight: 700;
+}
+
+/* F7 · Punto 4: stock negativo — nunca se oculta, se marca en rojo con
+   "revisar" en Stock, Productos y Precios de hoy. Suelo claro (operativo):
+   usa `--rojo`, no `--rojo-luz` (esa es la variante para fondo oscuro). */
+.stock-negativo {
+  color: var(--rojo);
+  font-weight: 800;
+}
+
+.stock-negativo__revisar {
+  font-weight: 700;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+
+/* Compra del día — Camionero, offline (S2) --------------------------------- */
+
+.barra-superior__indicador {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.barra-superior__indicador--offline {
+  background: var(--critico-bg);
+  color: var(--critico);
+}
+
+.barra-superior__indicador--pendientes {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.barra-superior__indicador--ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.compra {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compra__seccion {
+  background: var(--panel);
+  border-left: 6px solid var(--rol-camionero);
+  border-radius: var(--radio);
+  padding: 18px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.compra__seccion h2 {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+  color: var(--tinta);
+}
+
+.compra__etiqueta {
+  font-family: var(--body);
+  font-weight: 700;
+  color: var(--tinta2);
+  display: block;
+  margin: 14px 0 8px;
+}
+
+.compra__etiqueta:first-child {
+  margin-top: 0;
+}
+
+.grid-botones-xl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.btn-seleccionable {
+  min-height: var(--alto-btn-xl);
+  font-size: 1.1rem;
+  border-radius: 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  border: 2px solid var(--verde);
+  background: #fff;
+  color: var(--verde);
+  padding: 10px 14px;
+}
+
+.btn-seleccionable--activo {
+  background: var(--verde);
+  color: #fff;
+}
+
+.btn-seleccionable--secundario {
+  border-color: var(--linea);
+  color: var(--tinta2);
+  background: var(--bg2);
+}
+
+.compra__proveedores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.compra__sin-datos {
+  color: var(--tinta3);
+  font-family: var(--body);
+}
+
+.compra__buscador {
+  height: 52px;
+  width: 100%;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--linea);
+  padding: 0 14px;
+  font-size: 1.05rem;
+  font-family: var(--body);
+  margin-bottom: 12px;
+}
+
+.compra__productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-bottom: 4px;
+}
+
+.compra__producto-btn {
+  min-height: var(--alto-btn-xl);
+  border-radius: 16px;
+  border: 2px solid var(--linea);
+  background: var(--bg2);
+  font-family: var(--display);
+  font-weight: 600;
+  padding: 8px 14px;
+  color: var(--tinta);
+  text-align: left;
+  line-height: 1.25;
+}
+
+.compra__producto-btn small {
+  display: block;
+  font-family: var(--body);
+  font-weight: 700;
+  color: var(--tinta2);
+  font-size: 0.8rem;
+}
+
+.compra__producto-btn--activo {
+  border-color: var(--verde);
+  background: var(--ok-bg);
+}
+
+.compra__renglon-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--linea);
+}
+
+.compra__renglon-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--tinta2);
+  font-family: var(--body);
+  flex: 1 1 140px;
+}
+
+.compra__renglon-form input {
+  height: 52px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--linea);
+  padding: 0 12px;
+  font-size: 1.05rem;
+  font-family: var(--body);
+}
+
+.tabla-renglones {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+
+.tabla-renglones th,
+.tabla-renglones td {
+  padding: 10px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--body);
+}
+
+.tabla-renglones tfoot td {
+  font-weight: 800;
+  font-family: var(--display);
+  border-bottom: none;
+  color: var(--tinta);
+}
+
+.compra__quitar-renglon {
+  background: none;
+  border: none;
+  color: var(--rojo);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.compra__foto {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compra__foto-input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-btn-xl);
+  border-radius: 16px;
+  border: 2px dashed var(--verde);
+  color: var(--verde);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  text-align: center;
+  padding: 10px;
+}
+
+.compra__foto-miniatura {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.compra__foto-miniatura img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radio);
+  border: 1px solid var(--linea);
+}
+
+.compra__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compra__motivo-deshabilitado {
+  color: var(--critico);
+  font-weight: 700;
+  font-family: var(--body);
+  margin: 0;
+}
+
+.compra__textarea {
+  width: 100%;
+  min-height: 84px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--linea);
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-family: var(--body);
+  resize: vertical;
+}
+
+/* Checklist de la lista de compra (R1) -------------------------------------- */
+
+.checklist-orden {
+  border-left-color: var(--verde-hoja);
+}
+
+.checklist-orden h2 {
+  margin-bottom: 4px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--alto-btn-xl);
+  border-radius: 16px;
+  border: 2px solid var(--linea);
+  background: var(--bg2);
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--body);
+  color: var(--tinta);
+  margin-bottom: 10px;
+}
+
+.checklist-item--comprado {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.checklist-item__check {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--verde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.checklist-item--comprado .checklist-item__check {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.checklist-item__info {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checklist-item__info strong {
+  font-family: var(--display);
+}
+
+.checklist-item__info small {
+  color: var(--tinta2);
+}
+
+.checklist-item__detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 2px dashed var(--verde);
+  border-radius: 16px;
+  margin: -4px 0 10px;
+  background: #fff;
+}
+
+.checklist-item__detalle label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--tinta2);
+  font-family: var(--body);
+}
+
+.checklist-item__detalle input {
+  height: 48px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--linea);
+  padding: 0 12px;
+  font-size: 1rem;
+  font-family: var(--body);
+}
+
+.checklist-item__detalle-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checklist-extra {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--linea);
+}
+
+.checklist-extra h3 {
+  font-family: var(--display);
+  font-size: 1rem;
+  margin: 0 0 10px;
+  color: var(--tinta);
+}
+
+.mis-compras__grupo h3 {
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--tinta2);
+  margin: 18px 0 8px;
+}
+
+.mis-compras__grupo:first-child h3 {
+  margin-top: 0;
+}
+
+.mis-compras__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--body);
+}
+
+.mis-compras__item:last-child {
+  border-bottom: none;
+}
+
+.mis-compras__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mis-compras__info strong {
+  font-family: var(--display);
+  color: var(--tinta);
+}
+
+.mis-compras__info span {
+  color: var(--tinta2);
+  font-size: 0.9rem;
+}
+
+.badge-estado {
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-estado--borrador {
+  background: var(--bg2);
+  color: var(--tinta3);
+}
+
+.badge-estado--pendiente_envio {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--enviada {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-estado--validada {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-estado--anulada {
+  background: var(--critico-bg);
+  color: var(--critico);
+}
+
+.badge-estado--armada {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--en_curso {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-estado--cerrada {
+  background: var(--bg2);
+  color: var(--tinta3);
+}
+
+/* C1 · estado de una rendición (cierre de encargada) en /caja ------------- */
+
+.badge-estado--sin_cerrar {
+  background: var(--critico-bg);
+  color: var(--critico);
+}
+
+.badge-estado--cerrado {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--revisado {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-estado--observado {
+  background: var(--critico-bg);
+  color: var(--critico);
+}
+
+/* Compras por validar / stock — Tablero de Admin (S3) ---------------------- */
+
+.compras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.compras-lista__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  border: 1px solid var(--dlinea);
+  background: var(--dpanel);
+  color: var(--dtinta);
+  cursor: pointer;
+  font-family: var(--body);
+  text-align: left;
+  width: 100%;
+}
+
+.compras-lista__item--activo {
+  border-color: var(--verde-hoja);
+}
+
+.compras-lista__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compras-lista__info strong {
+  font-family: var(--display);
+}
+
+.compras-lista__info span {
+  color: var(--dtinta2);
+  font-size: 0.85rem;
+}
+
+.compras-detalle {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--dpanel);
+  border-radius: var(--radio);
+  padding: 18px;
+  margin-bottom: 24px;
+}
+
+.compras-detalle__renglones {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.compras-detalle__foto {
+  flex: 0 0 300px;
+}
+
+.compras-detalle__foto img {
+  width: 100%;
+  border-radius: var(--radio);
+  border: 1px solid var(--dlinea);
+  display: block;
+}
+
+.compras-detalle__acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.input-celda {
+  width: 100px;
+  height: 36px;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--dlinea);
+  padding: 0 8px;
+  background: var(--dbg);
+  color: var(--dtinta);
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* F2 · Punto 3 / F5 · Punto 3: toda columna de importe usa esta clase — el
+   "$" nunca se separa del número (nowrap) y queda alineada a la derecha,
+   como cualquier columna de números en una planilla. El !important es
+   necesario: varias tablas (.tabla-renglones td, etc.) definen su propio
+   `text-align: left` con selector th/td que tiene más especificidad que una
+   sola clase, y esta clase tiene que ganar siempre, sea cual sea la tabla
+   donde se use. */
+.celda-precio {
+  white-space: nowrap !important;
+  text-align: right !important;
+}
+
+.diferencia-aviso {
+  color: var(--aviso);
+  font-weight: 700;
+}
+
+/* "Bajó del camión" — Caja del Cajero (S3), suelo claro -------------------- */
+
+.panel-seccion {
+  background: var(--panel);
+  border-left: 6px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 18px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+.panel-seccion h2 {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+  color: var(--tinta);
+}
+
+.descarga__renglon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--body);
+}
+
+.descarga__renglon:last-of-type {
+  border-bottom: none;
+}
+
+.descarga__renglon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.descarga__renglon-info strong {
+  font-family: var(--display);
+  color: var(--tinta);
+}
+
+.descarga__input {
+  height: var(--alto-btn-xl);
+  width: 130px;
+  font-size: 1.3rem;
+  text-align: center;
+  border-radius: var(--radio-btn);
+  border: 2px solid var(--linea);
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Merma y conteo de stock (S4) ---------------------------------------------- */
+
+.badge-estado--pendiente {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--confirmada {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-estado--rechazada {
+  background: var(--critico-bg);
+  color: var(--critico);
+}
+
+.badge-estado--confirmado {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-estado--en_reparto {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--entregado {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+/* Transferencias Central → sucursal (S5) ------------------------------------ */
+
+.badge-estado--cargada {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--en_transito {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+}
+
+.badge-estado--recibida {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.merma-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--body);
+  flex-wrap: wrap;
+}
+
+.merma-fila:last-child {
+  border-bottom: none;
+}
+
+.merma-fila__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.merma-fila__info strong {
+  font-family: var(--display);
+  color: var(--tinta);
+}
+
+.merma-fila__info span {
+  color: var(--tinta2);
+  font-size: 0.9rem;
+}
+
+.merma-fila__acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.conteo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--body);
+}
+
+.conteo-fila:last-child {
+  border-bottom: none;
+}
+
+.conteo-fila__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.conteo-fila__info strong {
+  font-family: var(--display);
+  color: var(--tinta);
+}
+
+.conteo-fila__teorica {
+  color: var(--tinta2);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.conteo-fila__diferencia {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.conteo-fila__diferencia--ok {
+  color: var(--tinta3);
+}
+
+.conteo-fila__diferencia--aviso {
+  color: var(--aviso);
+}
+
+.conteo-fila__diferencia--critico {
+  color: var(--critico);
+}
+
+/* Lista de precios — Admin (R4) ---------------------------------------- */
+
+/* Contenido imprimible: oculto en pantalla, se muestra solo dentro de
+   @media print y tapa todo lo demás — así "Imprimir / PDF" (window.print,
+   que en cualquier navegador moderno ya sabe "Guardar como PDF") imprime
+   nada más que la lista armada, no el resto del tablero. */
+.lista-precios-imprimir {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .lista-precios-imprimir,
+  .lista-precios-imprimir * {
+    visibility: visible;
+  }
+  .lista-precios-imprimir {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+  }
+}
+
+.lista-precios-imprimir__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.lista-precios-imprimir__logo {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+.lista-precios-imprimir__titulo {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  margin: 0;
+  color: #10261a;
+}
+
+.lista-precios-imprimir__fecha {
+  font-family: var(--body);
+  color: #10261a;
+  margin: 0;
+}
+
+.lista-precios-imprimir table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #10261a;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.lista-precios-imprimir th,
+.lista-precios-imprimir td {
+  border-bottom: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.lista-precios-imprimir th {
+  font-weight: 700;
+}
+
+/* Ticket de venta — Vendedora (S7) --------------------------------------- */
+
+/* Mismo mecanismo que .lista-precios-imprimir: oculto en pantalla, solo
+   visible dentro de @media print, tapando todo lo demás. Nunca conviven las
+   dos en la misma pantalla (una vive en /mostrador, la otra en
+   /tablero/lista-precios), así que repetir la regla acá no pisa nada. */
+.ticket-imprimir {
+  display: none;
+}
+
+@media print {
+  .ticket-imprimir,
+  .ticket-imprimir * {
+    visibility: visible;
+  }
+  .ticket-imprimir {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 320px;
+    padding: 16px;
+  }
+}
+
+.ticket-imprimir__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.ticket-imprimir__logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ticket-imprimir__cabecera h2 {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  margin: 0;
+  color: #10261a;
+}
+
+.ticket-imprimir__cabecera p {
+  font-family: var(--body);
+  color: #10261a;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.ticket-imprimir table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #10261a;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  margin-top: 10px;
+}
+
+.ticket-imprimir th,
+.ticket-imprimir td {
+  border-bottom: 1px dashed #999;
+  padding: 4px 2px;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.ticket-imprimir tfoot td {
+  border-bottom: none;
+  border-top: 2px solid #10261a;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Pedidos mayoristas y remito con firma — Repartidor (S8) ----------------- */
+
+.firma-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.firma-canvas__lienzo {
+  width: 100%;
+  height: 180px;
+  border-radius: var(--radio);
+  border: 2px dashed var(--verde);
+  background: #fff;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.firma-canvas__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.firma-canvas__ayuda {
+  color: var(--tinta3);
+  font-size: 0.9rem;
+}
+
+/* Remito imprimible: mismo mecanismo que .ticket-imprimir (S7) — oculto en
+   pantalla, visible solo dentro de @media print, tapando todo lo demás. */
+.remito-imprimir {
+  display: none;
+}
+
+@media print {
+  .remito-imprimir,
+  .remito-imprimir * {
+    visibility: visible;
+  }
+  .remito-imprimir {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+  }
+}
+
+.remito-imprimir__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.remito-imprimir__logo {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+}
+
+.remito-imprimir__cabecera h2 {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  margin: 0;
+  color: #10261a;
+}
+
+.remito-imprimir__cabecera p {
+  font-family: var(--body);
+  color: #10261a;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.remito-imprimir table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #10261a;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  margin-top: 12px;
+}
+
+.remito-imprimir th,
+.remito-imprimir td {
+  border-bottom: 1px solid #ccc;
+  padding: 6px 4px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.remito-imprimir__firma {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.remito-imprimir__firma img {
+  max-width: 260px;
+  max-height: 120px;
+  border-bottom: 1px solid #10261a;
+}
+
+/* Tablero del dueño — dos tableros, Ventas y General (S11) ------------------ */
+
+.tablero-subtabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tablero-subtabs__item {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--dlinea);
+  background: transparent;
+  color: var(--dtinta2);
+  cursor: pointer;
+}
+
+.tablero-subtabs__item--activo {
+  background: var(--verde-hoja);
+  border-color: var(--verde-hoja);
+  color: var(--negro);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--dpanel);
+  border-left: 6px solid var(--verde-hoja);
+  border-radius: var(--radio);
+  padding: 16px 18px;
+}
+
+.stat-card--critico {
+  border-left-color: var(--critico);
+}
+
+.stat-card--aviso {
+  border-left-color: var(--aviso);
+}
+
+.stat-card__etiqueta {
+  display: block;
+  font-family: var(--body);
+  font-weight: 700;
+  color: var(--dtinta2);
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+
+.stat-card__valor {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--dtinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.alertas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alerta-item {
+  padding: 12px 16px;
+  border-radius: var(--radio);
+  background: var(--critico-bg);
+  color: var(--critico);
+  font-family: var(--body);
+  font-weight: 700;
+}
+
+.alerta-item--ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.seccion__acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* C1 · /caja pasa a suelo oscuro (antes era suelo claro, S3/S7/S9). El
+   patrón del resto del Tablero para pasar `.panel-seccion` a oscuro es
+   repetir `style={{ color: 'var(--dtinta)' }}` en cada h2/h3/label
+   (Gastos.tsx, Clientes.tsx…); acá, con más de 15 secciones entre las 4
+   pestañas de la pantalla, se usa un bloque con selector descendiente en
+   vez de repetirlo a mano en cada elemento — mismo resultado visual, y un
+   elemento nuevo dentro de `.caja-general` lo hereda solo. */
+.caja-general .panel-seccion {
+  background: var(--dpanel);
+}
+
+.caja-general .panel-seccion h2,
+.caja-general .panel-seccion h3,
+.caja-general .merma-fila__info strong {
+  color: var(--dtinta);
+}
+
+.caja-general .compra__sin-datos,
+.caja-general .merma-fila__info span {
+  color: var(--dtinta2);
+}
+
+.caja-general .compra__textarea {
+  border: 2px solid var(--dlinea);
+  background: var(--dbg);
+  color: var(--dtinta);
+}
+
+.caja-general__volver {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--dtinta2);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.caja-general__volver:hover {
+  color: var(--dtinta);
+}
+
+/* C2 · Tablero TV (/tv) ------------------------------------------------
+   Pantalla completa, sin botones, tipografía grande legible a 4 metros. Los
+   6 paneles conviven siempre en el DOM: en pantallas angostas se rotan con
+   `.tv-panel--activo` (JS, cada 20s); a partir de 1400px la media query de
+   abajo los pone en grilla y se ven los 6 juntos, sin esperar la rotación
+   (así se ve en un televisor de verdad, 1920×1080). */
+
+.tv-shell {
+  min-height: 100vh;
+  padding: 28px clamp(20px, 3vw, 48px) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tv-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tv-header__logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.tv-header__titulo {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--dtinta);
+  margin: 0;
+}
+
+.tv-header__reloj {
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-header__hora {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--dtinta);
+}
+
+.tv-header__fecha {
+  display: block;
+  font-size: 1rem;
+  color: var(--dtinta2);
+  text-transform: capitalize;
+}
+
+/* F4 [#47]: "Actualizado hace N s", en chico, arriba a la derecha. */
+.tv-header__actualizado {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--dtinta2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* F4 [#47]: franja "Sin conexión con el sistema desde HH:MM" — sin botones,
+   mismo criterio que el resto de /tv. */
+.tv-banner-aviso {
+  background: var(--aviso-bg);
+  color: var(--aviso);
+  border: 1px solid var(--aviso);
+  border-radius: var(--radio);
+  padding: 10px 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tv-volver {
+  color: var(--dtinta2);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.tv-volver:hover {
+  color: var(--dtinta);
+}
+
+.tv-estado {
+  font-size: 1rem;
+  color: var(--dtinta2);
+}
+
+.tv-error {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  color: var(--critico);
+}
+
+.tv-grid {
+  display: block;
+  flex: 1;
+}
+
+.tv-panel {
+  display: none;
+  background: var(--dpanel);
+  border: 1px solid var(--dlinea);
+  border-left: 8px solid var(--verde-hoja);
+  border-radius: var(--radio);
+  padding: 20px 24px;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.tv-panel--activo {
+  display: flex;
+}
+
+.tv-panel--critico {
+  border-left-color: var(--critico);
+}
+
+.tv-panel__titulo {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--dtinta);
+  margin: 0;
+}
+
+.tv-panel__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 1400px) {
+  .tv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .tv-panel {
+    display: flex;
+  }
+}
+
+.tv-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tv-stat {
+  flex: 1 1 120px;
+}
+
+.tv-stat__valor {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: var(--dtinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-stat__valor--critico {
+  color: var(--critico);
+}
+
+.tv-stat__valor--ok {
+  color: var(--ok);
+}
+
+.tv-stat__etiqueta {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--dtinta2);
+  font-weight: 700;
+}
+
+.tv-variacion {
+  font-weight: 800;
+}
+
+.tv-variacion--positiva {
+  color: var(--ok);
+}
+
+.tv-variacion--negativa {
+  color: var(--critico);
+}
+
+.tv-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tv-lista__fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 1.05rem;
+  color: var(--dtinta);
+}
+
+.tv-lista__fila span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tv-lista__secundario {
+  font-size: 0.85rem;
+  color: var(--dtinta2);
+  font-weight: 400;
+}
+
+.tv-lista__valor {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tv-sin-datos {
+  color: var(--dtinta2);
+  font-style: italic;
+}
+
+.tv-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 140px;
+  padding-top: 10px;
+}
+
+.tv-barras__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.tv-barras__valor {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--dtinta);
+  white-space: nowrap;
+}
+
+.tv-barras__barra {
+  width: 100%;
+  max-width: 56px;
+  background: var(--verde-hoja);
+  border-radius: 6px 6px 0 0;
+  min-height: 3px;
+}
+
+.tv-barras__etiqueta {
+  font-size: 0.78rem;
+  color: var(--dtinta2);
+  text-align: center;
+}
