@@ -355,7 +355,7 @@ export default function ListaPrecios() {
           {/* F4 [#5]: historial de listas guardadas — volver a bajar una anterior. */}
           <div
             className="panel-seccion"
-            style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)', marginTop: 24 }}
+            style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)', marginTop: 24 }}
           >
             <h2 style={{ color: 'var(--dtinta)' }}>Historial de listas guardadas</h2>
             {cargandoHistorial && <p style={{ color: 'var(--dtinta)' }}>Cargando…</p>}

@@ -11,8 +11,8 @@ export default defineConfig({
         name: 'Verdulería Ejemplo',
         short_name: 'Verdulería Ejemplo',
         description: 'Sistema de gestión para una verdulería con varios locales (datos de ejemplo)',
-        theme_color: '#176436',
-        background_color: '#050705',
+        theme_color: '#1D4E89',
+        background_color: '#04070D',
         display: 'standalone',
         icons: [
           { src: '/logo/logo.svg', sizes: 'any', type: 'image/svg+xml' },

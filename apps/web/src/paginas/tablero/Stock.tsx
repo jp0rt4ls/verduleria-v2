@@ -152,7 +152,7 @@ export default function Stock() {
         </Selector>
       </div>
 
-      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
         <h2 style={{ color: 'var(--dtinta)' }}>Ajuste manual de stock</h2>
         <form className="form-panel" style={{ gap: 12 }} onSubmit={registrarAjuste}>
           <label style={{ color: 'var(--dtinta)' }}>

@@ -411,7 +411,7 @@ export default function PedidosMayoristas() {
         <h1>Pedidos mayoristas</h1>
       </div>
 
-      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
         <h2 style={{ color: 'var(--dtinta)' }}>Armar pedido</h2>
         <div className="form-panel" style={{ gap: 12 }}>
           <label style={{ color: 'var(--dtinta)' }}>

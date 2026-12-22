@@ -214,7 +214,7 @@ export default function Merma() {
 
       {errorSemana && <p className="texto-error">{errorSemana}</p>}
 
-      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
         <h2 style={{ color: 'var(--dtinta)' }}>Se tira (cualquier sucursal)</h2>
         <form className="form-panel" style={{ gap: 12 }} onSubmit={registrarMerma}>
           <label style={{ color: 'var(--dtinta)' }}>

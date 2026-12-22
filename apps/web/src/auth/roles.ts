@@ -24,7 +24,7 @@ export const RUTA_POR_ROL: Record<Rol, string> = {
 };
 
 // Color de borde por rol (marca: assets/verduleria-tokens.css). Dueño no tiene
-// token propio — comparte el verde de Admin, que es el color principal de marca.
+// token propio — comparte el azul de Admin, que es el color principal de marca.
 // `tv` no tiene pantalla con borde por rol (sin menú, sin panel-seccion): el
 // valor de acá nunca se pinta, pero el tipo exige una entrada para cada rol.
 export const COLOR_ROL: Record<Rol, string> = {

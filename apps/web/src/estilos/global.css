@@ -35,16 +35,16 @@ body {
 }
 
 .pantalla-oscura {
-  background-image: url('/fondos/fondo-oscuro-dashboard.png');
+  background-image: radial-gradient(120% 90% at 50% 110%, #16365F 0%, #0A1426 45%, #04070D 100%);
 }
 
 .pantalla-clara {
-  background-image: url('/fondos/fondo-claro-mostrador.png');
+  background-image: linear-gradient(160deg, #D9E2EE 0%, #EEF3F9 45%, #DCE6F3 100%);
 }
 
 @media (max-width: 640px) {
   .pantalla-clara {
-    background-image: url('/fondos/fondo-celular-claro.png');
+    background-image: linear-gradient(180deg, #EEF3F9 0%, #DCE6F3 100%);
   }
 }
 
@@ -61,7 +61,7 @@ body {
 }
 
 .suelo-oscuro .barra-superior {
-  background: rgba(10, 24, 5, 0.55);
+  background: rgba(10, 20, 38, 0.55);
   border-bottom: 1px solid var(--dlinea);
 }
 
@@ -111,14 +111,14 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-image: url('/fondos/fondo-login-sin-logo.png');
+  background-image: radial-gradient(60% 45% at 50% 40%, #1E4F8A 0%, #0D2140 45%, #04070D 100%);
   background-size: cover;
   background-position: center;
 }
 
 @media (max-width: 640px) {
   .pantalla-login {
-    background-image: url('/fondos/fondo-login-celular-sin-logo.png');
+    background-image: radial-gradient(90% 45% at 50% 35%, #1E4F8A 0%, #0D2140 50%, #04070D 100%);
   }
 }
 
@@ -169,8 +169,8 @@ body {
 
 .pantalla-login__form input:focus {
   outline: none;
-  border-color: var(--verde-hoja);
-  box-shadow: 0 0 0 4px rgba(76, 168, 15, 0.25);
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 4px rgba(58, 141, 222, 0.25);
 }
 
 .pantalla-login__error {
@@ -231,7 +231,7 @@ body {
 }
 
 .pantalla-login__demo-usuario:hover:not(:disabled) {
-  border-color: var(--verde-hoja);
+  border-color: var(--celeste);
 }
 
 .pantalla-login__demo-usuario span {
@@ -277,7 +277,7 @@ body {
 
 .tablero-menu__item--activo {
   color: var(--dtinta);
-  border-bottom-color: var(--verde-hoja);
+  border-bottom-color: var(--celeste);
 }
 
 .tablero-menu__hamburguesa {
@@ -354,8 +354,8 @@ body {
 }
 
 .tablero-menu__grupo-items .tablero-menu__item--activo {
-  color: var(--verde-hoja);
-  background: rgba(76, 168, 15, 0.12);
+  color: var(--celeste);
+  background: rgba(58, 141, 222, 0.12);
 }
 
 @media (max-width: 900px) {
@@ -533,8 +533,8 @@ body {
 }
 
 .btn-icono:hover {
-  border-color: var(--verde-hoja);
-  color: var(--verde-hoja);
+  border-color: var(--celeste);
+  color: var(--celeste);
 }
 
 /* Panel/modal de edición (ABM) ---------------------------------------------- */
@@ -542,7 +542,7 @@ body {
 .modal__fondo {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 5, 0.65);
+  background: rgba(4, 7, 13, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -745,14 +745,14 @@ body {
   border-radius: 16px;
   font-family: var(--display);
   font-weight: 600;
-  border: 2px solid var(--verde);
+  border: 2px solid var(--azul);
   background: #fff;
-  color: var(--verde);
+  color: var(--azul);
   padding: 10px 14px;
 }
 
 .btn-seleccionable--activo {
-  background: var(--verde);
+  background: var(--azul);
   color: #fff;
 }
 
@@ -815,7 +815,7 @@ body {
 }
 
 .compra__producto-btn--activo {
-  border-color: var(--verde);
+  border-color: var(--azul);
   background: var(--ok-bg);
 }
 
@@ -890,8 +890,8 @@ body {
   justify-content: center;
   min-height: var(--alto-btn-xl);
   border-radius: 16px;
-  border: 2px dashed var(--verde);
-  color: var(--verde);
+  border: 2px dashed var(--azul);
+  color: var(--azul);
   font-family: var(--display);
   font-weight: 600;
   font-size: 1.05rem;
@@ -941,7 +941,7 @@ body {
 /* Checklist de la lista de compra (R1) -------------------------------------- */
 
 .checklist-orden {
-  border-left-color: var(--verde-hoja);
+  border-left-color: var(--celeste);
 }
 
 .checklist-orden h2 {
@@ -974,7 +974,7 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid var(--verde);
+  border: 2px solid var(--azul);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1008,7 +1008,7 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: 14px;
-  border: 2px dashed var(--verde);
+  border: 2px dashed var(--azul);
   border-radius: 16px;
   margin: -4px 0 10px;
   background: #fff;
@@ -1189,7 +1189,7 @@ body {
 }
 
 .compras-lista__item--activo {
-  border-color: var(--verde-hoja);
+  border-color: var(--celeste);
 }
 
 .compras-lista__info {
@@ -1502,19 +1502,19 @@ body {
   font-family: var(--display);
   font-size: 1.4rem;
   margin: 0;
-  color: #10261a;
+  color: #0F1E33;
 }
 
 .lista-precios-imprimir__fecha {
   font-family: var(--body);
-  color: #10261a;
+  color: #0F1E33;
   margin: 0;
 }
 
 .lista-precios-imprimir table {
   width: 100%;
   border-collapse: collapse;
-  color: #10261a;
+  color: #0F1E33;
   font-family: var(--body);
   font-variant-numeric: tabular-nums;
 }
@@ -1575,12 +1575,12 @@ body {
   font-family: var(--display);
   font-size: 1.1rem;
   margin: 0;
-  color: #10261a;
+  color: #0F1E33;
 }
 
 .ticket-imprimir__cabecera p {
   font-family: var(--body);
-  color: #10261a;
+  color: #0F1E33;
   margin: 0;
   font-size: 0.85rem;
 }
@@ -1588,7 +1588,7 @@ body {
 .ticket-imprimir table {
   width: 100%;
   border-collapse: collapse;
-  color: #10261a;
+  color: #0F1E33;
   font-family: var(--body);
   font-variant-numeric: tabular-nums;
   margin-top: 10px;
@@ -1604,7 +1604,7 @@ body {
 
 .ticket-imprimir tfoot td {
   border-bottom: none;
-  border-top: 2px solid #10261a;
+  border-top: 2px solid #0F1E33;
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -1621,7 +1621,7 @@ body {
   width: 100%;
   height: 180px;
   border-radius: var(--radio);
-  border: 2px dashed var(--verde);
+  border: 2px dashed var(--azul);
   background: #fff;
   touch-action: none;
   cursor: crosshair;
@@ -1679,12 +1679,12 @@ body {
   font-family: var(--display);
   font-size: 1.15rem;
   margin: 0;
-  color: #10261a;
+  color: #0F1E33;
 }
 
 .remito-imprimir__cabecera p {
   font-family: var(--body);
-  color: #10261a;
+  color: #0F1E33;
   margin: 0;
   font-size: 0.85rem;
 }
@@ -1692,7 +1692,7 @@ body {
 .remito-imprimir table {
   width: 100%;
   border-collapse: collapse;
-  color: #10261a;
+  color: #0F1E33;
   font-family: var(--body);
   font-variant-numeric: tabular-nums;
   margin-top: 12px;
@@ -1716,7 +1716,7 @@ body {
 .remito-imprimir__firma img {
   max-width: 260px;
   max-height: 120px;
-  border-bottom: 1px solid #10261a;
+  border-bottom: 1px solid #0F1E33;
 }
 
 /* Tablero del dueño — dos tableros, Ventas y General (S11) ------------------ */
@@ -1741,8 +1741,8 @@ body {
 }
 
 .tablero-subtabs__item--activo {
-  background: var(--verde-hoja);
-  border-color: var(--verde-hoja);
+  background: var(--celeste);
+  border-color: var(--celeste);
   color: var(--negro);
 }
 
@@ -1755,7 +1755,7 @@ body {
 
 .stat-card {
   background: var(--dpanel);
-  border-left: 6px solid var(--verde-hoja);
+  border-left: 6px solid var(--celeste);
   border-radius: var(--radio);
   padding: 16px 18px;
 }
@@ -1965,7 +1965,7 @@ body {
   display: none;
   background: var(--dpanel);
   border: 1px solid var(--dlinea);
-  border-left: 8px solid var(--verde-hoja);
+  border-left: 8px solid var(--celeste);
   border-radius: var(--radio);
   padding: 20px 24px;
   flex-direction: column;
@@ -2122,7 +2122,7 @@ body {
 .tv-barras__barra {
   width: 100%;
   max-width: 56px;
-  background: var(--verde-hoja);
+  background: var(--celeste);
   border-radius: 6px 6px 0 0;
   min-height: 3px;
 }
@@ -2131,4 +2131,12 @@ body {
   font-size: 0.78rem;
   color: var(--dtinta2);
   text-align: center;
+}
+
+/* Paleta azul: sobre fondo oscuro, el botón secundario usa el celeste para
+   que se lea bien (el azul principal queda muy apagado sobre negro). */
+.pantalla-oscura .btn-secundario,
+.suelo-oscuro .btn-secundario {
+  color: var(--celeste);
+  border-color: var(--celeste);
 }

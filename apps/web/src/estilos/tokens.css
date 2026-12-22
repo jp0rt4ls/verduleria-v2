@@ -1,21 +1,21 @@
-/* Verdulería Ejemplo — tokens de marca para el sistema (JMG Studio) */
+/* Verdulería Ejemplo — tokens de color de la copia de ejemplo (paleta azul) */
 :root {
   /* Marca */
-  --rojo:        #F5000A;   /* manzana · acento, destructivo */
-  --rojo-luz:    #FB6969;   /* brillo de manzana · negativo sobre oscuro */
-  --verde:       #176436;   /* Verdulería Ejemplo · acción principal */
-  --verde-hoja:  #4CA80F;   /* hoja · confirmado, foco */
-  --menta:       #7EAE90;   /* neblina · secundario sobre oscuro */
-  --negro:       #050705;
-  --verde-noche: #0A1805;
+  --rojo:        #D93636;   /* destructivo */
+  --rojo-luz:    #F28B8B;   /* negativo sobre oscuro */
+  --azul:       #1D4E89;   /* Verdulería Ejemplo · acción principal */
+  --celeste:  #3A8DDE;   /* confirmado, foco */
+  --niebla:       #8FAFD1;   /* neblina · secundario sobre oscuro */
+  --negro:       #04070D;
+  --azul-noche: #0A1426;
 
   /* Suelo claro (mostrador, celular, sucursal) */
-  --bg: #F7FAF5;  --bg2: #ECF3EA;  --panel: #FFFFFF;  --linea: #D5E2D6;
-  --tinta: #10261A;  --tinta2: #4A6354;  --tinta3: #7E948A;
+  --bg: #F5F8FC;  --bg2: #E9EFF7;  --panel: #FFFFFF;  --linea: #D3DEEC;
+  --tinta: #0F1E33;  --tinta2: #4A5D78;  --tinta3: #7E8EA6;
 
   /* Suelo oscuro (login, tablero dueño/admin) */
-  --dbg: #070C08;  --dpanel: #0F1C13;  --dlinea: #1E3326;
-  --dtinta: #EEF5EF;  --dtinta2: #9DB8A6;
+  --dbg: #060A12;  --dpanel: #0E1726;  --dlinea: #1E2E47;
+  --dtinta: #EEF3FA;  --dtinta2: #9DB2CC;
 
   /* Estados */
   --ok: #2E8B4B;      --ok-bg: #E3F4E7;
@@ -23,8 +23,8 @@
   --critico: #D4141C; --critico-bg: #FDE3E4;
 
   /* Rol (borde izquierdo + etiqueta) */
-  --rol-admin: #176436;  --rol-cajero: #0E7C7B;  --rol-encargada: #6A4C93;
-  --rol-vendedora: #4CA80F;  --rol-repartidor: #E07A1F;  --rol-camionero: #8A5A2B;
+  --rol-admin: #1D4E89;  --rol-cajero: #0E7C7B;  --rol-encargada: #6A4C93;
+  --rol-vendedora: #3A8DDE;  --rol-repartidor: #E07A1F;  --rol-camionero: #8A5A2B;
 
   /* Forma y tipo */
   --radio: 14px;  --radio-btn: 12px;  --alto-btn-xl: 56px;
@@ -33,11 +33,11 @@
 }
 /* Google Fonts: https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap */
 
-.suelo-oscuro { background: radial-gradient(120% 90% at 50% 115%, #1C5A34 0%, #0A1805 45%, #050705 100%); color: var(--dtinta); }
-.suelo-claro  { background: radial-gradient(110% 80% at 50% 115%, #DCEBDD 0%, #F7FAF5 60%); color: var(--tinta); }
+.suelo-oscuro { background: radial-gradient(120% 90% at 50% 115%, #1E4F8A 0%, #0A1426 45%, #04070D 100%); color: var(--dtinta); }
+.suelo-claro  { background: radial-gradient(110% 80% at 50% 115%, #DCE7F5 0%, #F5F8FC 60%); color: var(--tinta); }
 
 .btn { font-family: var(--display); font-weight: 600; border-radius: var(--radio-btn); padding: 12px 20px; border: 2px solid transparent; }
-.btn-principal { background: var(--verde); color: #fff; }
-.btn-secundario { background: transparent; color: var(--verde); border-color: var(--verde); }
+.btn-principal { background: var(--azul); color: #fff; }
+.btn-secundario { background: transparent; color: var(--azul); border-color: var(--azul); }
 .btn-anular { background: var(--rojo); color: #fff; }
 .btn-xl { min-height: var(--alto-btn-xl); font-size: 1.25rem; border-radius: 16px; }

@@ -131,7 +131,7 @@ export default function Configuracion() {
 
       {!cargando && !error && (
         <>
-          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
             <h2 style={{ color: 'var(--dtinta)' }}>Umbral de diferencia de caja</h2>
             <p style={{ color: 'var(--dtinta2)' }}>
               A partir de qué diferencia (en pesos) una rendición aparece como crítica en Caja general y en el
@@ -158,7 +158,7 @@ export default function Configuracion() {
             </form>
           </div>
 
-          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
             <h2 style={{ color: 'var(--dtinta)' }}>Umbral de antigüedad para cobros vencidos</h2>
             <p style={{ color: 'var(--dtinta2)' }}>
               A partir de cuántos días de atraso una institución dispara la alerta "cobro vencido" en el Tablero →
@@ -185,7 +185,7 @@ export default function Configuracion() {
             </form>
           </div>
 
-          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
             <h2 style={{ color: 'var(--dtinta)' }}>Tablero TV — enlace de solo lectura</h2>
             <p style={{ color: 'var(--dtinta2)' }}>
               Enlace para dejar abierto en el televisor de la sala administrativa, sin necesidad de iniciar sesión.

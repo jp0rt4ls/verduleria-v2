@@ -26,7 +26,7 @@ export function FirmaCanvas({ onCambiar }: { onCambiar: (base64: string | null) 
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#10261a';
+    ctx.strokeStyle = '#0F1E33';
   }, []);
 
   function posicion(e: React.PointerEvent<HTMLCanvasElement>): { x: number; y: number } {

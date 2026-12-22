@@ -275,7 +275,7 @@ export default function Gastos() {
 
       <div
         className="panel-seccion"
-        style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}
+        style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}
       >
         <h2 style={{ color: 'var(--dtinta)' }}>Cargar gasto</h2>
         <form className="form-panel form-panel--dos-columnas" onSubmit={registrarGasto}>
@@ -382,7 +382,7 @@ export default function Gastos() {
         <>
           <div
             className="panel-seccion"
-            style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}
+            style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}
           >
             <h2 style={{ color: 'var(--dtinta)' }}>Total del mes: {formatearPesos(totalMes)}</h2>
             <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap', color: 'var(--dtinta)' }}>

@@ -109,7 +109,7 @@ export default function TableroVentas() {
             </div>
           </div>
 
-          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
             <div className="seccion__acciones" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
               <h2 style={{ color: 'var(--dtinta)', margin: 0 }}>Caja de hoy por sucursal</h2>
               <button type="button" className="btn btn-secundario" onClick={exportarVentasHoy}>

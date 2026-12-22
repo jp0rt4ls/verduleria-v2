@@ -114,18 +114,18 @@ async function construirCanvasListaPrecios(
     y += 16;
   }
 
-  ctx.fillStyle = '#10261A';
+  ctx.fillStyle = '#0F1E33';
   ctx.textAlign = 'center';
   ctx.font = '700 40px Fredoka, sans-serif';
   ctx.fillText('LISTA DE PRECIOS', ANCHO / 2, y + 32);
   y += 48;
   ctx.font = '600 24px Nunito, sans-serif';
-  ctx.fillStyle = '#4A6354';
+  ctx.fillStyle = '#4A5D78';
   ctx.fillText(formatoFechaLarga(fecha), ANCHO / 2, y + 20);
 
   // Encabezado de la tabla
   let yTabla = ALTO_CABECERA;
-  ctx.fillStyle = '#176436';
+  ctx.fillStyle = '#1D4E89';
   ctx.fillRect(MARGEN, yTabla, ANCHO - 2 * MARGEN, ALTO_ENCABEZADO_TABLA);
   ctx.font = '700 24px Fredoka, sans-serif';
   ctx.fillStyle = '#FFFFFF';
@@ -143,7 +143,7 @@ async function construirCanvasListaPrecios(
   ctx.font = '600 22px Nunito, sans-serif';
   filas.forEach((f, i) => {
     const yFila = yTabla + i * ALTO_FILA;
-    ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#F1F7F2';
+    ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#F1F5FB';
     ctx.fillRect(MARGEN, yFila, ANCHO - 2 * MARGEN, ALTO_FILA);
 
     const valores = [
@@ -156,7 +156,7 @@ async function construirCanvasListaPrecios(
       formatoMoneda(f.precio_deposito),
     ];
 
-    ctx.fillStyle = '#10261A';
+    ctx.fillStyle = '#0F1E33';
     let xCol = MARGEN;
     valores.forEach((valor, ic) => {
       const col = COLUMNAS[ic];
@@ -168,7 +168,7 @@ async function construirCanvasListaPrecios(
       xCol += col.ancho;
     });
 
-    ctx.strokeStyle = '#D5E2D6';
+    ctx.strokeStyle = '#D3DEEC';
     ctx.beginPath();
     ctx.moveTo(MARGEN, yFila + ALTO_FILA);
     ctx.lineTo(ANCHO - MARGEN, yFila + ALTO_FILA);
@@ -178,7 +178,7 @@ async function construirCanvasListaPrecios(
   // Pie
   ctx.textAlign = 'center';
   ctx.font = '600 18px Nunito, sans-serif';
-  ctx.fillStyle = '#7E948A';
+  ctx.fillStyle = '#7E8EA6';
   ctx.fillText('Verdulería Ejemplo — frutas y verduras', ANCHO / 2, yTabla + filas.length * ALTO_FILA + ALTO_PIE / 2 + 4);
 
   return canvas;

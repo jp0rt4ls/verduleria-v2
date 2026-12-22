@@ -415,7 +415,7 @@ export default function TableroGeneral() {
       {errorCuentas && <p className="texto-error">{errorCuentas}</p>}
       {!errorCuentas && (
         <>
-          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
             <div className="seccion__acciones" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
               <h2 style={{ color: 'var(--dtinta)', margin: 0 }}>Deuda a proveedores, con vencimientos</h2>
               <button type="button" className="btn btn-secundario" onClick={exportarDeudaProveedores}>
@@ -465,7 +465,7 @@ export default function TableroGeneral() {
             )}
           </div>
 
-          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+          <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
             <div className="seccion__acciones" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
               <h2 style={{ color: 'var(--dtinta)', margin: 0 }}>Deuda de clientes, con antigüedad</h2>
               <button type="button" className="btn btn-secundario" onClick={exportarDeudaClientes}>
@@ -517,7 +517,7 @@ export default function TableroGeneral() {
 
       {errorMargen && <p className="texto-error">{errorMargen}</p>}
       {!errorMargen && (
-        <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+        <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
           <div className="seccion__acciones" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
             {/* F4 [#45]: "Margen real (con merma)", para no confundirlo con el
                 "Margen bruto (sin merma)" del panel 6 de /tv (C2) — acá sí se
@@ -604,7 +604,7 @@ export default function TableroGeneral() {
 
       {errorProyeccion && <p className="texto-error">{errorProyeccion}</p>}
       {!errorProyeccion && (
-        <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+        <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
           <div className="seccion__acciones" style={{ justifyContent: 'space-between', marginBottom: 12 }}>
             <h2 style={{ color: 'var(--dtinta)', margin: 0 }}>Proyección de caja a 30 días</h2>
             <button type="button" className="btn btn-secundario" onClick={exportarProyeccion}>

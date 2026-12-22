@@ -334,7 +334,7 @@ export default function ListaCompra() {
         <h1>Lista de compra</h1>
       </div>
 
-      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--verde-hoja)' }}>
+      <div className="panel-seccion" style={{ background: 'var(--dpanel)', borderLeftColor: 'var(--celeste)' }}>
         <h2 style={{ color: 'var(--dtinta)' }}>Armar lista</h2>
         <div className="form-panel" style={{ gap: 12 }}>
           <label style={{ color: 'var(--dtinta)' }}>
